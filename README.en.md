@@ -1,5 +1,38 @@
 # 停车场管理_停车收费_物业管理_物联网_自助缴费
 
+## Standalone WebSocket demo
+
+The `websocket-backend` Java project exposes a WebSocket echo API at
+`ws://127.0.0.1:8080/ws`. The separate `websocket-frontend` project sends text
+messages to it and displays the replies. The demo does not need the other
+services, a database, or ZooKeeper.
+
+Requirements: Java 17+, Maven, Python 3, and a modern browser.
+
+From the repository root, start the back end:
+
+```sh
+mvn -f websocket-backend/pom.xml spring-boot:run
+```
+
+In another terminal, serve the front end:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory websocket-frontend
+```
+
+Open http://127.0.0.1:8000, wait for **Connected**, and send a message. The
+server returns the same text to the sender. If the connection drops, start the
+back end and use **Reconnect**. Stop either process with Ctrl+C. The server
+listens only on loopback and accepts browser origins `http://127.0.0.1:8000`
+and `http://localhost:8000`; this is a local demo, not a production service.
+
+Run the back-end integration test with:
+
+```sh
+mvn -f websocket-backend/pom.xml test
+```
+
 #### Description
 【功能介绍】：①兼容市面上主流的多家相机，理论上兼容所有硬件，可灵活扩展，②相机识别后数据自动上传到云端并记录，校验相机唯一id和硬件序列号，防止非法数据录入，③用户手机查询停车记录详情可自主缴费(支持微信，支付宝，银行接口支付，支持每个停车场指定不同的商户进行收款)，支付后出场在免费时间内会自动抬杆。④支持app上查询附近停车场(导航，可用车位数，停车场费用，优惠券，评分，评论等)，可预约车位。⑤断电断网支持岗亭人员使用app可接管硬件进行停车记录的录入
 
